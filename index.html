@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Orpita</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@300;400;600;700&family=Noto+Serif+Bengali:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff8fa3;
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-color: #ffffff;
+            --gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Background Effects */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0, 0, 0, 0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: twinkle 8s infinite linear;
+            opacity: 0.6;
+        }
+
+        @keyframes twinkle {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-200px);
+            }
+        }
+
+        /* Page Transitions */
+        .page {
+            position: absolute;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+            transform: translateY(20px);
+            z-index: 1;
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Common Components */
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(255, 77, 109, 0.5);
+            background: linear-gradient(to right, #fff, #ffc3a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .bengali-text {
+            font-family: 'Noto Serif Bengali', serif;
+            line-height: 2;
+        }
+
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 1.8rem;
+            direction: rtl;
+            line-height: 2;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        button {
+            padding: 12px 35px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.6);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Lock Screen */
+        .lock-container {
+            background: var(--glass-bg);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            max-width: 420px;
+            width: 90%;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary-color);
+        }
+
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+        }
+
+        @keyframes shake {
+            10%,
+            90% {
+                transform: translate3d(-1px, 0, 0);
+            }
+
+            20%,
+            80% {
+                transform: translate3d(2px, 0, 0);
+            }
+
+            30%,
+            50%,
+            70% {
+                transform: translate3d(-4px, 0, 0);
+            }
+
+            40%,
+            60% {
+                transform: translate3d(4px, 0, 0);
+            }
+        }
+
+        /* Cards */
+        .cards-container {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            width: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: 0.4s;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Text Cards (Memories) */
+        .text-card {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 10px;
+            max-width: 500px;
+            width: 90%;
+            border-left: 4px solid var(--primary-color);
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .text-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(5px);
+        }
+
+        /* Typewriter */
+        .typewriter-container {
+            min-height: 200px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.22);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: var(--primary-color);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(5px);
+            border-radius: 50px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: 0.3s;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+
+        .music-control:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Proposal Buttons */
+        .proposal-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn-no {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.26);
+            box-shadow: none;
+            color: #fff;
+        }
+
+        .btn-no:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: white;
+            transform: none;
+        }
+
+        /* Animations */
+        .floating-heart {
+            position: absolute;
+            color: var(--primary-color);
+            animation: float 6s ease-in infinite;
+            opacity: 0;
+            font-size: 20px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                bottom: -20px;
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(20px);
+            }
+
+            100% {
+                bottom: 100vh;
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkleAnim 2s infinite;
+        }
+
+        @keyframes sparkleAnim {
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Added missing keyframes used in inline styles */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.08);
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                width: 100px;
+                padding: 15px;
+            }
+
+            .card-icon {
+                font-size: 2rem;
+            }
+
+            .text-card {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars"></div>
+
+    <!-- Audio (name this file music.mp3) -->
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Play / Pause control (hidden until autoplay blocked) -->
+    <div id="music-btn" class="music-control" style="display: none;" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+        <span id="music-label">Play Music</span>
+    </div>
+
+    <!-- PAGE 1: LOCK SCREEN -->
+    <section id="page-lock" class="page active">
+        <div class="lock-container">
+            <h1>A place only for you....</h1>
+            <p>Only pori can open this..!!</p>
+            <input type="text" id="name-input" placeholder="Enter name..." autocomplete="off" />
+            <button onclick="checkName()">Unlock</button>
+        </div>
+    </section>
+
+    <!-- PAGE 2: WELCOME PAGE -->
+    <section id="page-welcome" class="page">
+        <h1>Hi, Pori…</h1>
+        <p>Something for you.<br>The words… all for you poriiii..</p>
+
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">✨</div>
+                <div class="card-text">A moment</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">😊</div>
+                <div class="card-text">A smile</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌠</div>
+                <div class="card-text">A wish</div>
+            </div>
+        </div>
+
+        <button onclick="nextPage('page-welcome', 'page-story')">Continue →</button>
+    </section>
+
+    <!-- PAGE 3: STORY PAGE -->
+    <section id="page-story" class="page">
+        <div style="max-width: 600px;">
+            <div class="text-card" style="animation: fadeIn 1s ease 0.5s backwards;">
+                <p style="margin:0; color: white;">When I first saw you, something inside me changed.</p>
+            </div>
+            <div class="text-card" style="animation: fadeIn 1s ease 1.5s backwards;">
+                <p style="margin:0; color: white;">Your smile became my favourite sight.</p>
+            </div>
+            <div class="text-card" style="animation: fadeIn 1s ease 2.5s backwards;">
+                <p style="margin:0; color: white;">Your presence started feeling like home.</p>
+            </div>
+        </div>
+        <div style="font-size: 3rem; margin: 20px; color: var(--primary-color); animation: pulse 2s infinite;">❤️</div>
+        <button onclick="nextPage('page-story', 'page-memories')">Next →</button>
+    </section>
+
+    <!-- PAGE 4: MEMORIES PAGE -->
+    <section id="page-memories" class="page">
+        <h1>Memories & Dreams</h1>
+        <div class="cards-container" style="flex-direction: column; align-items: center;">
+            <div class="text-card">
+                <p style="margin:0; color: white;">If I could bottle your smile, I’d never feel sad again.</p>
+            </div>
+            <div class="text-card">
+                <p style="margin:0; color: white;">Every conversation with you felt like a small chapter of something beautiful.</p>
+            </div>
+            <div class="text-card">
+                <p style="margin:0; color: white;">You don’t know this… but you make the world feel softer.</p>
+            </div>
+        </div>
+        <button onclick="nextPage('page-memories', 'page-bengali')">Continue…</button>
+    </section>
+
+    <!-- PAGE 5: BENGALI CONFESSION -->
+    <section id="page-bengali" class="page">
+        <h1>Orpita…</h1>
+        <div class="typewriter-container">
+            <div id="bengali-text" class="bengali-text" style="font-size: 1.1rem; color: white;"></div>
+            <span class="cursor"></span>
+        </div>
+        <button id="btn-bengali-next" style="opacity: 0; pointer-events: none;" onclick="nextPage('page-bengali', 'page-urdu')">Next →</button>
+    </section>
+
+    <!-- PAGE 6: URDU SHAYARI -->
+    <section id="page-urdu" class="page">
+        <div style="background: rgba(0,0,0,0.3); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,215,0,0.12);">
+            <p class="urdu-text" style="font-size:1.6rem; margin:0;">
+                چاند بھی شرما جائے، اگر تم پاس آؤ<br>
+                تمہاری ہر ادا میں، ایک نئی روشنی پاؤں
+            </p>
+            <p style="font-style: italic; color: #ccc; margin-top: 20px;">
+                "Mai tumahari zarurat Nhi zarurat mai sath dene wala banuga... <br>
+                Maana Khubsurut Nhi hu mai lekin tumahari kadar khubsurti se karuga.."
+            </p>
+        </div>
+        <button onclick="nextPage('page-urdu', 'page-proposal')">Next →</button>
+    </section>
+
+    <!-- PAGE 7: FINAL PROPOSAL -->
+    <section id="page-proposal" class="page">
+        <div id="proposal-content">
+            <h1>Orpita…</h1>
+            <p class="bengali-text" style="font-size: 1.2rem; color: #ff8fa3;">তোমাকে ছাড়া আমার পৃথিবী অসম্পূর্ণ লাগে।</p>
+            <p>I like you — more than words, more than anything.<br>Will you give me a chance to be yours?</p>
+
+            <div class="proposal-buttons">
+                <button onclick="handleYes()">Yes ❤️</button>
+                <button class="btn-no" id="btn-no" onclick="handleNo()">Not yet</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Configuration
+        const correctName = "orpita";
+        const audio = document.getElementById('music');
+        const musicBtn = document.getElementById('music-btn');
+        const musicLabel = document.getElementById('music-label');
+        const musicIcon = document.getElementById('music-icon');
+        let musicPlaying = false;
+        let fallingHeartsInterval = null;
+
+        // Lock Screen Logic
+        function checkName() {
+            const input = document.getElementById('name-input');
+            const container = document.querySelector('.lock-container');
+
+            if (input.value.trim().toLowerCase() === correctName) {
+                nextPage('page-lock', 'page-welcome');
+                attemptPlayMusic();
+            } else {
+                container.classList.add('shake');
+                input.value = "";
+                input.placeholder = "Only she can open this ❤";
+                input.style.borderColor = "#ff4d6d";
+                setTimeout(() => {
+                    container.classList.remove('shake');
+                }, 500);
+            }
+        }
+
+        // Navigation
+        function nextPage(currentId, nextId) {
+            const current = document.getElementById(currentId);
+            const next = document.getElementById(nextId);
+
+            current.style.opacity = '0';
+            current.style.transform = 'translateY(-20px)';
+
+            setTimeout(() => {
+                current.classList.remove('active');
+                next.classList.add('active');
+
+                // Special triggers
+                if (nextId === 'page-bengali') startBengaliTypewriter();
+                if (nextId === 'page-proposal') startFallingHearts();
+            }, 400);
+        }
+
+        // Audio
+        function attemptPlayMusic() {
+            if (!audio) return;
+            audio.volume = 0.45;
+            audio.play().then(() => {
+                musicPlaying = true;
+                // hide music control if visible
+                if (musicBtn) musicBtn.style.display = 'none';
+            }).catch(() => {
+                // autoplay blocked — show play control
+                if (musicBtn) {
+                    musicBtn.style.display = 'flex';
+                    musicLabel.textContent = 'Play Music';
+                    musicIcon.textContent = '🎵';
+                }
+            });
+        }
+
+        function toggleMusic() {
+            if (!audio) return;
+            if (musicPlaying) {
+                audio.pause();
+                musicPlaying = false;
+                musicLabel.textContent = 'Play Music';
+                musicIcon.textContent = '▶️';
+                musicBtn.style.opacity = '0.8';
+            } else {
+                audio.play().then(() => {
+                    musicPlaying = true;
+                    musicLabel.textContent = 'Pause';
+                    musicIcon.textContent = '⏸️';
+                    // hide the control after small delay so UI is clean
+                    setTimeout(() => {
+                        if (musicBtn) musicBtn.style.display = 'none';
+                    }, 600);
+                }).catch(() => {
+                    // still blocked
+                });
+            }
+        }
+
+        // Bengali Typewriter
+        const bengaliLines = [
+            "আমি তোমাকে কিছু বলতে চাই…",
+            "তোমার হাসি দেখলেই আমার সারা দিনের ক্লান্তি হারিয়ে যায়।",
+            "আমি তোমাকে সত্যি সত্যি খুব পছন্দ করি…",
+            "তোমার সাথে থাকতে চাই, তোমার পাশে থাকতে চাই।",
+            "সারাদিনের পর যখন রাতে তোমার সাথে কথা হয় ওই মুহূর্তে নিজেকে দুনিয়ার সবচেয়ে সুখী মানুষ বলে মনে হয়"
+        ];
+
+        function startBengaliTypewriter() {
+            const container = document.getElementById('bengali-text');
+            const nextBtn = document.getElementById('btn-bengali-next');
+            container.innerHTML = '';
+            document.querySelector('.cursor').style.display = 'inline-block';
+            let lineIndex = 0;
+            let charIndex = 0;
+
+            function type() {
+                if (lineIndex < bengaliLines.length) {
+                    if (charIndex < bengaliLines[lineIndex].length) {
+                        container.innerHTML += bengaliLines[lineIndex].charAt(charIndex);
+                        charIndex++;
+                        setTimeout(type, 45);
+                    } else {
+                        container.innerHTML += '<br><br>';
+                        lineIndex++;
+                        charIndex = 0;
+                        setTimeout(type, 700);
+                    }
+                } else {
+                    document.querySelector('.cursor').style.display = 'none';
+                    nextBtn.style.opacity = '1';
+                    nextBtn.style.pointerEvents = 'auto';
+                }
+            }
+            type();
+        }
+
+        // Proposal Logic
+        function handleYes() {
+            createHeartBurst();
+            const content = document.getElementById('proposal-content');
+            content.innerHTML = `
+                <h1 style="font-size: 2.5rem;">❤️</h1>
+                <h2>You just made me the happiest and luckiest person in the world.</h2>
+                <p>Thank you for choosing me.<br>Shukriya to Allah, Alhamdulillah...</p>
+            `;
+            // stop falling hearts if any
+            if (fallingHeartsInterval) clearInterval(fallingHeartsInterval);
+        }
+
+       
+
+        // Effects
+        function createHeartBurst() {
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤';
+                heart.className = 'floating-heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 22 + 12) + 'px';
+                heart.style.opacity = 0.9;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }
+        }
+
+        function startFallingHearts() {
+            if (fallingHeartsInterval) return;
+            fallingHeartsInterval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤';
+                heart.className = 'floating-heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.opacity = '0.25';
+                heart.style.fontSize = (Math.random() * 18 + 10) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 8000);
+            }, 500);
+        }
+
+        // Add sparkles randomly
+        setInterval(() => {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 2000);
+        }, 1100);
+
+        // Small helper: show play control if user interacts first (some browsers allow play after user gesture)
+        document.addEventListener('click', () => {
+            if (audio && !musicPlaying) {
+                // try once to play after user gesture
+                audio.play().then(() => {
+                    musicPlaying = true;
+                    if (musicBtn) musicBtn.style.display = 'none';
+                }).catch(() => {
+                    // still blocked — show control (if not already)
+                    if (musicBtn) musicBtn.style.display = 'flex';
+                });
+            }
+        }, { once: true });
+    </script>
+</body>
+
+</html>
